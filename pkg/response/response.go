@@ -12,10 +12,10 @@ const (
 	ApplicationJson = "application/json"
 )
 
-func SendData[Type any](w http.ResponseWriter, data Type, statusCode int) {
+func SendData(w http.ResponseWriter, data any, statusCode int) {
 	w.Header().Set(ContentType, ApplicationJson)
 
-	responseData := model.Response[Type]{Data: data, Status: statusCode}
+	responseData := model.Response{Data: data, Status: statusCode}
 	jsonResponse, err := json.Marshal(responseData)
 
 	if err != nil {
@@ -42,7 +42,7 @@ func SendErr(w http.ResponseWriter, appErr *apperr.AppErr) {
 }
 
 func writeInternalError(w http.ResponseWriter) {
-	errResp := model.Response[any]{Status: http.StatusInternalServerError, Error: "Internal Server Error"}
+	errResp := model.Response{Status: http.StatusInternalServerError, Error: "Internal Server Error"}
 
 	jsonResp, err := json.Marshal(errResp)
 

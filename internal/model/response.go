@@ -1,7 +1,7 @@
 package model
 
-type Response[Type any] struct {
+type Response struct {
 	Status int    `json:"status"`
-	Data   Type   `json:"data,omitempty"`
+	Data   any    `json:"data,omitempty"`
 	Error  string `json:"error,omitempty"`
 }
